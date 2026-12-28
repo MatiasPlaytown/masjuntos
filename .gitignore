@@ -11,3 +11,6 @@ node_modules/
 masjuntos-home.png
 masjuntos-nota.png
 generated_images/
+
+# Paquete para subir a Apache (se genera)
+entrega/

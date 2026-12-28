@@ -3,6 +3,9 @@ import { PAISES, esPais } from './_lib/paises.mjs';
 
 // POST /api/suscripcion {ani, lang, integrador?, servicio?} → {activa, mensaje}. Por POST para que el número no quede en URLs ni logs.
 // Sólo dice si está activa: el resto de los datos de la línea no sale del servidor.
+// Sitios que pueden consultar desde el navegador, además del propio dominio de Vercel.
+const ORIGENES = ['https://masjuntos.contenidos.vip'];
+
 export default async function handler(req, res) {
   const fin = (status, data) => {
     res.statusCode = status;
@@ -10,6 +13,13 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.end(JSON.stringify(data));
   };
+  res.setHeader('Vary', 'Origin');
+  if (ORIGENES.includes(req.headers.origin)) {
+    res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  if (req.method === 'OPTIONS') return fin(200, {});
   if (req.method !== 'POST') return fin(405, { error: 'sólo POST' });
   let pedido;
   try {

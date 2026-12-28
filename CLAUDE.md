@@ -45,5 +45,7 @@ Mismo sistema que PlayConcert, Retofit y Mindmusic: sin login, sólo se valida q
 `node --env-file-if-exists=.env.local tools/dev.mjs 4330` (o `.claude/launch.json`): estáticos + `/api`. Paraguay: http://py.localhost:4330
 
 ## Deploy
+**URL final: https://masjuntos.contenidos.vip** — está en un Apache aparte (sólo archivos). Ahí se suben a mano `*.html`, `app.js`, `styles.css` y `shared/`; no van `api/` ni `vercel.json`. Las notas, la suscripción y las fotos se las pide a Vercel (`VERCEL` en `shared/core.js`, `ORIGENES` en `api/suscripcion.mjs`), así que Vercel tiene que seguir publicado y cada cambio va a los dos lados.
+
 Vercel, proyecto `masjuntos-v2` (cuenta techled) → https://masjuntos-v2.vercel.app. Publicar: `vercel --prod` desde la carpeta.
 `.vercelignore` deja afuera el XML (tiene mails internos), las capturas, `tools/`, `landings/`, `shared/data.js`, `CLAUDE.md` y `.claude/`. Si se agrega material de trabajo nuevo, sumarlo ahí.

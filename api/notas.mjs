@@ -3,6 +3,7 @@ import { esPais } from './_lib/paises.mjs';
 
 // GET /api/notas?lang=ar|py → listado completo (sin cuerpo). La caché se renueva sola cada 10 min.
 export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*'); // contenido público
   const pedido = new URL(req.url, 'http://x').searchParams.get('lang');
   const lang = esPais(pedido) ? pedido : 'ar';
   try {

@@ -16,6 +16,9 @@
     const h = location.hostname;
     return DOMINIOS_PY.includes(h) || /(^|[.-])py([.-]|$)/.test(h) ? 'py' : 'ar';
   })();
+  /* Las funciones (/api) y el achicado de fotos corren en Vercel. Si el sitio está en otro
+     servidor (masjuntos.contenidos.vip es Apache), se le consulta a Vercel. */
+  const VERCEL = /(^|\.)(vercel\.app|localhost)$|^127\.0\.0\.1$/.test(location.hostname) ? '' : 'https://masjuntos-v2.vercel.app';
   document.documentElement.lang = LANG === 'py' ? 'es-PY' : 'es-AR';
 
   const SECCIONES = [
@@ -143,6 +146,7 @@
     sections: S,
     notes: N,
     lang: LANG,
+    api: `${VERCEL}/api`,
     sec: k => bySec.get(k),
     note: id => byId.get(+id),
     inSec: k => N.filter(n => n.s === k),
@@ -156,7 +160,7 @@
       try { g = JSON.parse(localStorage.getItem(clave)); } catch { /* sin guardado */ }
       if (g?.notas?.length && Date.now() - g.t < 6e5) return usar(g.notas);
       try {
-        const r = await fetch(`/api/notas?lang=${LANG}`);
+        const r = await fetch(`${MJ.api}/notas?lang=${LANG}`);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const { notas } = await r.json();
         try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), notas })); } catch { /* sin lugar */ }
@@ -168,7 +172,7 @@
     },
     /* Nota completa. null = no existe (o es anterior a 2024). */
     async full(id) {
-      const r = await fetch(`/api/nota?id=${encodeURIComponent(id)}`);
+      const r = await fetch(`${MJ.api}/nota?id=${encodeURIComponent(id)}`);
       if (r.status === 404 || r.status === 400) return null;
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const { html, ...n } = await r.json();
@@ -178,7 +182,7 @@
     img(url, w = 640) {
       if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !url.startsWith('https://dsvfqnf1ocz8d.cloudfront.net/')) return MJ.esc(url);
       const ancho = [320, 640, 1080].find(x => x >= w) || 1080;
-      return MJ.esc(`/_vercel/image?url=${encodeURIComponent(url)}&w=${ancho}&q=72`);
+      return MJ.esc(`${VERCEL}/_vercel/image?url=${encodeURIComponent(url)}&w=${ancho}&q=72`);
     },
     date(d) {
       const [y, m, day] = d.split('-');

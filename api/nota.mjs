@@ -2,6 +2,7 @@ import { leer } from './_lib/contenido.mjs';
 
 // GET /api/nota?id=123 → nota con cuerpo
 export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*'); // contenido público
   const id = new URL(req.url, 'http://x').searchParams.get('id') || '';
   const fin = (status, cache, data) => {
     res.statusCode = status;

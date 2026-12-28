@@ -84,7 +84,7 @@
     boton.disabled = true;
     boton.textContent = 'Verificando…';
     try {
-      const r = await fetch('/api/suscripcion', {
+      const r = await fetch(`${MJ.api}/suscripcion`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ani: PAIS.prefijo + n, lang: MJ.lang, ...extra }),
