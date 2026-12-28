@@ -1,0 +1,13 @@
+.vercel
+.env*
+.DS_Store
+node_modules/
+.claude/settings.local.json
+
+# Export de WordPress: tiene mails internos
+*.xml
+
+# Capturas e imágenes de trabajo
+masjuntos-home.png
+masjuntos-nota.png
+generated_images/

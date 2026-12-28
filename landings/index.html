@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>+Juntos · Comparar propuestas</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eee9e6;margin:0;color:#2b1d2f;font:600 16px system-ui}
+main{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;padding:18px 0}
+section{width:min(390px,100%)}
+iframe{width:100%;height:min(844px,calc(100svh - 85px));min-height:500px;border:none;border-radius:24px;box-shadow:0 8px 30px #2b1d2f15;display:block}
+a{display:flex;justify-content:space-between;text-decoration:none;color:inherit;align-items:center;padding:0 12px 14px}
+small{font-size:13px}
+@media(max-width:811px){main{gap:0;justify-content:start;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory}section{flex:0 0 100%;scroll-snap-align:center}iframe{border-radius:0}}
+</style>
+<main>
+<section><a href="portada.html">A · Portada <small>Abrir ↗</small></a><iframe title="Portada" src="portada.html"></iframe></section>
+<section><a href="collage.html">B · Collage <small>Abrir ↗</small></a><iframe title="Collage" src="collage.html"></iframe></section>
+</main>
+</html>

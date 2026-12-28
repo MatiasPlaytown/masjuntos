@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Banco de fotos</title>
+<style>body{font:12px system-ui;margin:10px}h2{margin:14px 0 4px}div{display:flex;flex-wrap:wrap;gap:4px}figure{margin:0;width:120px}img{width:120px;height:90px;object-fit:cover;display:block}figcaption{font-size:9px;word-break:break-all}</style>
+<script src="../shared/data.js"></script>
+<body><script>
+for(const s of MJ_SECTIONS){document.write('<h2>'+s.key+'</h2><div>'+s.pool.map(p=>`<figure><img src="https://images.unsplash.com/photo-${p}?w=240&h=180&fit=crop&q=60&auto=format"><figcaption>${p}</figcaption></figure>`).join('')+'</div>')}
+</script>

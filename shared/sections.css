@@ -1,0 +1,13 @@
+/* Color de cada sección: el mismo en las tres propuestas.
+   --s      color principal (pastel saturado)
+   --s-soft fondo suave
+   --s-2    acompañante para degradés
+   --s-ink  texto sobre fondos de la sección (contraste AA) */
+[data-s=astros]    { --s:#8F96F3; --s-soft:#E6E7FF; --s-2:#C9B8FF; --s-ink:#2D3279; }
+[data-s=nutrify]   { --s:#7CC66E; --s-soft:#E1F4D7; --s-2:#D9EE8C; --s-ink:#235E27; }
+[data-s=bienestar] { --s:#5EC4C0; --s-soft:#D6F1EF; --s-2:#A9E2F2; --s-ink:#11585A; }
+[data-s=fitness]   { --s:#F7C443; --s-soft:#FFF1C9; --s-2:#FFB37A; --s-ink:#6B4A00; }
+[data-s=belleza]   { --s:#FF9E80; --s-soft:#FFE3D8; --s-2:#FFC3D5; --s-ink:#8A3517; }
+[data-s=pareja]    { --s:#EC6A86; --s-soft:#FFDCE4; --s-2:#FFAFC0; --s-ink:#87173A; }
+[data-s=viajes]    { --s:#5DB0EC; --s-soft:#DDF0FD; --s-2:#B6E3D4; --s-ink:#0D4A73; }
+[data-s=mujer]    { --s:#BE86DE; --s-soft:#F2E3FA; --s-2:#F6C5E6; --s-ink:#592279; }

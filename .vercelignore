@@ -1,0 +1,15 @@
+# Material de trabajo: no se publica
+*.xml
+masjuntos-home.png
+masjuntos-nota.png
+logo-masjuntos.png
+tools/
+shared/data.js
+CLAUDE.md
+AGENTS.md
+.claude/
+.DS_Store
+
+generated_images/
+landings/
+.env*

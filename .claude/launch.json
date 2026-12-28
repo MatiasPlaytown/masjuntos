@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "masjuntos", "runtimeExecutable": "node", "runtimeArgs": ["--env-file-if-exists=.env.local", "tools/dev.mjs", "4330"], "port": 4330 }
+  ]
+}

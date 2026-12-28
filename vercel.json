@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "functions": { "api/*.mjs": { "maxDuration": 60 } },
+  "images": {
+    "sizes": [320, 640, 1080],
+    "qualities": [72],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "dsvfqnf1ocz8d.cloudfront.net", "pathname": "/sites/**" }
+    ]
+  }
+}
